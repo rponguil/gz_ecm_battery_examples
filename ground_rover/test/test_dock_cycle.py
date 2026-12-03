@@ -12,8 +12,12 @@ fits in a few minutes, and checks that:
      voltage limit (16.8 V), and the charge rises;
   5. after resuming, the rover leaves the dock and the battery discharges.
 
+With --nav2 it runs the Nav2 variant (world with obstacles, simulation at
+4x) and also checks that the rover never comes closer than 0.2 m to an
+obstacle.
+
 Run (ROS 2 Jazzy sourced, plugin on GZ_SIM_SYSTEM_PLUGIN_PATH):
-    python3 test/test_dock_cycle.py
+    python3 test/test_dock_cycle.py [--nav2]
 """
 
 import math
@@ -31,6 +35,10 @@ from std_msgs.msg import String
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from make_nav2_world import BOXES  # noqa: E402
+
+NAV2 = "--nav2" in sys.argv
 PACK_AH = 2.7728
 START, LOW = 0.85, 0.83
 V_LIMIT = 16.8
@@ -48,6 +56,7 @@ class Recorder(Node):
         self.states = []
         self.battery = []
         self.pose = None
+        self.min_clearance = float("inf")
         self.dock_dist_charging = []
         self.soc_at_return = None
         self.create_subscription(String, "/mission_state", self.on_state, 10)
@@ -69,6 +78,10 @@ class Recorder(Node):
     def on_odom(self, msg):
         p = msg.pose.pose.position
         self.pose = (p.x, p.y)
+        for _, x, y, sx, sy in BOXES:
+            dx = max(abs(p.x - x) - sx / 2, 0.0)
+            dy = max(abs(p.y - y) - sy / 2, 0.0)
+            self.min_clearance = min(self.min_clearance, math.hypot(dx, dy))
 
 
 def main():
@@ -76,7 +89,7 @@ def main():
     launch = subprocess.Popen(
         ["ros2", "launch", os.path.join(ROOT, "launch", "rover_dock.launch.py"),
          "gui:=false", "fast:=true", f"initial_charge:={START * PACK_AH:.4f}",
-         f"low_soc:={LOW}"],
+         f"low_soc:={LOW}", f"nav2:={'true' if NAV2 else 'false'}"],
         env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         start_new_session=True)
     rclpy.init()
@@ -84,7 +97,7 @@ def main():
     results = []
     try:
         t0 = time.time()
-        while time.time() - t0 < 1500:
+        while time.time() - t0 < (3000 if NAV2 else 1500):
             rclpy.spin_once(rec, timeout_sec=0.5)
             s = rec.states
             if len(s) >= 4 and s[-1] == "PATROL" and "CHARGING" in s:
@@ -126,6 +139,11 @@ def main():
             results.append(check("charged", soc_full > 0.95,
                                  f"state of charge {soc_full:.3f} at FULL"))
         after = b[full_idx[-1] + 1:] if full_idx else []
+        if NAV2:
+            results.append(check("clear of the obstacles",
+                                 rec.min_clearance > 0.2,
+                                 f"closest centre-to-obstacle distance "
+                                 f"{rec.min_clearance:.2f} m"))
         results.append(check(
             "discharging again after resuming",
             any(m.power_supply_status ==
@@ -140,7 +158,8 @@ def main():
         rec.destroy_node()
         rclpy.try_shutdown()
     ok = all(results)
-    print("\nDOCK CYCLE:", "PASS" if ok else "FAIL")
+    print("\nDOCK CYCLE" + (" (Nav2)" if NAV2 else "") + ":",
+          "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
 

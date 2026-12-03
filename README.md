@@ -8,10 +8,10 @@ assumed.
 | Example | What it shows | Status |
 |---|---|---|
 | [`px4_x500/`](px4_x500/) | PX4 SITL x500 flying on the battery model; load from the rotor speeds, PX4 failsafes driven by the model | tested with PX4 v1.17.0, Gazebo Harmonic |
-| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges (CC-CV) and resumes | tested with ROS 2 Jazzy, Gazebo Harmonic |
+| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges (CC-CV) and resumes; with a simple controller or with Nav2 around obstacles | tested with ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic |
 
-Planned: the rover with Nav2, a ROS 2 example with live plots, and Gazebo-only examples of
-packs, charging and cutoff.
+Planned: a ROS 2 example with live plots, and Gazebo-only examples of packs, charging and
+cutoff.
 
 ## Requirements
 

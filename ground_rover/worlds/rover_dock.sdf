@@ -104,6 +104,9 @@
         <topic>/model/rover/cmd_vel</topic>
         <odom_topic>/model/rover/odometry</odom_topic>
         <odom_publish_frequency>20</odom_publish_frequency>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_link</child_frame_id>
+        <tf_topic>/model/rover/tf</tf_topic>
       </plugin>
 
       <plugin filename="gz_ecm_battery_plugin" name="gz_ecm_battery_plugin::EscBatteryPlugin">
