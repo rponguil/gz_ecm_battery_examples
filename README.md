@@ -1,0 +1,31 @@
+# gz_ecm_battery_examples
+
+Worked examples for [gz_ecm_battery_plugin](https://github.com/rponguil/gz_ecm_battery_plugin),
+an equivalent-circuit battery model for Gazebo Sim. Each example runs as it is, comes with a
+test that checks what it claims, and states which of its numbers are measured and which are
+assumed.
+
+| Example | What it shows | Status |
+|---|---|---|
+| [`px4_x500/`](px4_x500/) | PX4 SITL x500 flying on the battery model; load from the rotor speeds, PX4 failsafes driven by the model | tested with PX4 v1.17.0, Gazebo Harmonic |
+
+Planned: a ground robot with ROS 2 navigation returning to a charging dock, a ROS 2 example
+with `ros_gz_bridge` and live plots, and Gazebo-only examples of packs, charging and cutoff.
+
+## Requirements
+
+Gazebo Harmonic or later and `gz_ecm_battery_plugin` v1.4.0 or later, built and on
+`GZ_SIM_SYSTEM_PLUGIN_PATH`. Each example lists what else it needs.
+
+## Citation
+
+If you use the battery model, please cite the plugin:
+
+R. Ponguillo-Intriago, O. Vanegas-Guillén, J. C. Yturralde-Villagómez, L. Vasquez-Cevallos,
+"gz_ecm_battery_plugin: A chemistry-configurable equivalent-circuit battery model plugin for
+Gazebo Sim", *SoftwareX* 36 (2026) 103143,
+[doi:10.1016/j.softx.2026.103143](https://doi.org/10.1016/j.softx.2026.103143).
+
+## License
+
+MIT, see `LICENSE`. PX4 and its models, used here but not redistributed, are BSD-3-Clause.

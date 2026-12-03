@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!--
+  PX4's x500 (model://x500, from PX4-Autopilot/Tools/simulation/gz/models),
+  included unchanged, plus a battery: a 4S2P pack (about 5.5 Ah, 14.8 V) of
+  Panasonic NCR18650PF cells.
+
+  Cell parameters are those fitted and validated in gz_ecm_battery_plugin
+  v1.4.0, validation_data/results/fitted_params.csv and fitted_ocv_curve.csv
+  (Panasonic 18650PF dataset, 25 degC). Pack limits from the cell datasheet:
+  discharge cut-off 2.5 V per cell.
+
+  The load is not set here: scripts/px4_battery_bridge.py computes it from
+  the rotor speeds that PX4 commands and publishes it on the power-load topic.
+-->
+<sdf version="1.9">
+  <model name="x500_ecm">
+    <include merge="true">
+      <uri>model://x500</uri>
+    </include>
+    <plugin filename="gz_ecm_battery_plugin" name="gz_ecm_battery_plugin::EscBatteryPlugin">
+      <battery_name>pack</battery_name>
+      <series_cells>4</series_cells>
+      <parallel_cells>2</parallel_cells>
+      <capacity>2.7728</capacity>
+      <r0>0.025408</r0>
+      <r1>0.006497</r1>
+      <c1>946.4</c1>
+      <ocv_point soc="0.0000" voltage="2.7131"/>
+      <ocv_point soc="0.0250" voltage="3.1959"/>
+      <ocv_point soc="0.0500" voltage="3.3130"/>
+      <ocv_point soc="0.0750" voltage="3.3433"/>
+      <ocv_point soc="0.1000" voltage="3.3697"/>
+      <ocv_point soc="0.1250" voltage="3.4031"/>
+      <ocv_point soc="0.1500" voltage="3.4377"/>
+      <ocv_point soc="0.1750" voltage="3.4699"/>
+      <ocv_point soc="0.2000" voltage="3.4979"/>
+      <ocv_point soc="0.2250" voltage="3.5222"/>
+      <ocv_point soc="0.2500" voltage="3.5423"/>
+      <ocv_point soc="0.2750" voltage="3.5599"/>
+      <ocv_point soc="0.3000" voltage="3.5757"/>
+      <ocv_point soc="0.3250" voltage="3.5902"/>
+      <ocv_point soc="0.3500" voltage="3.6049"/>
+      <ocv_point soc="0.3750" voltage="3.6199"/>
+      <ocv_point soc="0.4000" voltage="3.6357"/>
+      <ocv_point soc="0.4250" voltage="3.6523"/>
+      <ocv_point soc="0.4500" voltage="3.6708"/>
+      <ocv_point soc="0.4750" voltage="3.6923"/>
+      <ocv_point soc="0.5000" voltage="3.7183"/>
+      <ocv_point soc="0.5250" voltage="3.7423"/>
+      <ocv_point soc="0.5500" voltage="3.7672"/>
+      <ocv_point soc="0.5750" voltage="3.7943"/>
+      <ocv_point soc="0.6000" voltage="3.8202"/>
+      <ocv_point soc="0.6250" voltage="3.8440"/>
+      <ocv_point soc="0.6500" voltage="3.8666"/>
+      <ocv_point soc="0.6750" voltage="3.8891"/>
+      <ocv_point soc="0.7000" voltage="3.9127"/>
+      <ocv_point soc="0.7250" voltage="3.9373"/>
+      <ocv_point soc="0.7500" voltage="3.9633"/>
+      <ocv_point soc="0.7750" voltage="3.9897"/>
+      <ocv_point soc="0.8000" voltage="4.0155"/>
+      <ocv_point soc="0.8250" voltage="4.0404"/>
+      <ocv_point soc="0.8500" voltage="4.0673"/>
+      <ocv_point soc="0.8750" voltage="4.1018"/>
+      <ocv_point soc="0.9000" voltage="4.0454"/>
+      <ocv_point soc="0.9250" voltage="4.0678"/>
+      <ocv_point soc="0.9500" voltage="4.0869"/>
+      <ocv_point soc="0.9750" voltage="4.1092"/>
+      <ocv_point soc="1.0000" voltage="4.1454"/>
+      <cutoff_voltage>10.0</cutoff_voltage>
+      <smooth_current_tau>0.05</smooth_current_tau>
+    </plugin>
+  </model>
+</sdf>
