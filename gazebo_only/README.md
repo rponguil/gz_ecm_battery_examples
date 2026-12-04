@@ -64,17 +64,15 @@ charge left.
 The charger delivers 1.365 A (0.5C) until the terminal voltage reaches its limit, then holds
 that voltage while the current falls, and ends the charge at 55 mA.
 
-- **4.10 V per cell (16.4 V):** constant current for 79 min, constant voltage from 84.3 % of
-  charge, end at 86.6 %. A lower charge voltage trades capacity for cycle life.
-- **4.20 V per cell (16.8 V), the datasheet value:** the limit is never reached. The fitted
-  open-circuit voltage of this cell is 4.145 V at full charge, and at 0.5C the resistances add
-  about 44 mV per cell, so the pack reaches a full state of charge in constant current at
-  16.75 V. A real cell normally reaches 4.20 V before it is full and completes the charge in
-  constant voltage; the parameters were fitted to discharge data.
-
-The bump in the 4.20 V curve near 82 min (state of charge about 0.88) comes from the fitted
-open-circuit voltage curve, which falls by 56 mV per cell between state of charge 0.875 and
-0.900. The 4.10 V charge ends just below that point.
+- **4.10 V per cell (16.4 V):** constant current for 79 min, constant voltage from 84.1 % of
+  charge, end at 87.2 %. A lower charge voltage trades capacity for cycle life.
+- **4.20 V per cell (16.8 V), the datasheet value:** the limit is reached only at 99.2 % of
+  charge, and the charge ends at full state of charge after about a minute of constant
+  voltage, with the current still at 1.1 A. The fitted open-circuit voltage of this cell is
+  4.165 V at full charge, and at 0.5C the resistances add about 44 mV per cell, so the
+  terminal voltage meets 4.20 V only at the very end. A real cell normally reaches 4.20 V
+  earlier and completes the charge in constant voltage; the parameters were fitted to
+  discharge data.
 
 ## Cutoff
 
@@ -100,11 +98,11 @@ Result on Ubuntu 24.04, Gazebo Harmonic 8.15, plugin v1.4.0:
 
 | Example | Check | Result |
 |---|---|---|
-| packs | cutoff at the same state of charge, 3.0 V per cell | 0.017257 for the three; 3.0000 V |
-| packs | per-cell voltage, current and state of charge, at 61 instants | differences ≤ 0.04 mV, 0.03 mA, 0.000 % |
-| charging | 4.20 V per cell: limit, current, end | maximum 16.75 V; 1.365 A throughout; full at 98 min |
-| charging | 4.10 V per cell: limit, CV phase, end | maximum 16.4000 V; CV from 79 min; current 1.34 → 0.055 A; end at 86.6 % |
-| cutoff | cutoff, stop, hold | 11.9999 V; rover below 0.01 m/s 2.2 s after the cutoff; 5 mm moved in 18 s of driving command; 12.84 V and 0 A before the charger |
+| packs | cutoff at the same state of charge, 3.0 V per cell | 0.017255 for the three; 3.0000 V |
+| packs | per-cell voltage, current and state of charge, at 61 instants | differences ≤ 0.02 mV, 0.01 mA, 0.000 % |
+| charging | 4.20 V per cell: limit, CV phase, end | maximum 16.8000 V; CV from 99.2 % of charge; full at 98 min, with 1.11 A |
+| charging | 4.10 V per cell: limit, CV phase, end | maximum 16.4000 V; CV from 79 min; current 1.35 → 0.056 A; end at 87.2 % |
+| cutoff | cutoff, stop, hold | 11.9999 V; rover below 0.01 m/s 2.3 s after the cutoff; 5 mm moved in 18 s of driving command; 12.84 V and 0 A before the charger |
 | cutoff | charge and drive again | +8.19 % in 600 s (8.19 % expected); 0.5 m/s at 6.3 A |
 
 ## What is assumed

@@ -4,10 +4,11 @@
 packs     the three batteries are cut off at the same state of charge and
           at 3.0 V per cell; throughout the run, voltage per cell, current
           per cell and state of charge agree between them.
-charging  4.20 V per cell: never reaches its limit at 0.5C with this cell
-          and charges to full in constant current. 4.10 V per cell:
-          constant current up to 16.4 V, then constant voltage with a
-          falling current, ending at 55 mA short of full.
+charging  4.20 V per cell: with this cell the limit is reached only at the
+          very end, and the charge ends at full state of charge before the
+          current falls to 55 mA. 4.10 V per cell: constant current up to
+          16.4 V, then constant voltage with a falling current, ending at
+          55 mA short of full.
 cutoff    the rover stops after the cutoff although it is still commanded
           to drive (Gazebo stops driving its wheels, and their damping stops
           it); the cutoff holds after the voltage recovers above it;
@@ -94,15 +95,18 @@ def test_charging():
     hi = r["rows"]["pack_4v20"]
     chg = [x for x in hi if x[4] == "CHARGING"]
     full = next(x for x in hi if x[4] == "FULL")
-    ok.append(check("4.20 V/cell: limit never reached",
-                    max(x[1] for x in chg) < 16.8,
-                    f"max {max(x[1] for x in chg):.3f} V"))
-    ok.append(check("4.20 V/cell: constant current throughout",
-                    all(abs(x[2] + 1.365) < 1e-3 for x in chg[1:]),
-                    f"{len(chg)} samples at -1.365 A"))
-    ok.append(check("4.20 V/cell: full", full[3] > 0.9995,
-                    f"state of charge {full[3]:.4f} at FULL, "
-                    f"t = {full[0] / 60:.0f} min"))
+    cv = [x for x in chg if abs(x[2]) < 1.364]
+    ok.append(check("4.20 V/cell: voltage within the limit",
+                    max(x[1] for x in chg) <= 16.8 + 1e-3,
+                    f"max {max(x[1] for x in chg):.4f} V"))
+    ok.append(check("4.20 V/cell: limit reached only at the end of the charge",
+                    bool(cv) and cv[0][3] > 0.98,
+                    f"CV from state of charge {cv[0][3]:.3f}" if cv
+                    else "no CV phase"))
+    ok.append(check("4.20 V/cell: ends full, before the end-of-charge current",
+                    full[3] > 0.9995 and abs(chg[-1][2]) > 0.5,
+                    f"state of charge {full[3]:.4f} at FULL with "
+                    f"{abs(chg[-1][2]):.2f} A, t = {full[0] / 60:.0f} min"))
 
     lo = r["rows"]["pack_4v10"]
     chg = [x for x in lo if x[4] == "CHARGING"]

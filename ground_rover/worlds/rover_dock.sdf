@@ -153,11 +153,11 @@
           <ocv_point soc="0.8250" voltage="4.0404"/>
           <ocv_point soc="0.8500" voltage="4.0673"/>
           <ocv_point soc="0.8750" voltage="4.1018"/>
-          <ocv_point soc="0.9000" voltage="4.0454"/>
-          <ocv_point soc="0.9250" voltage="4.0678"/>
-          <ocv_point soc="0.9500" voltage="4.0869"/>
-          <ocv_point soc="0.9750" voltage="4.1092"/>
-          <ocv_point soc="1.0000" voltage="4.1454"/>
+          <ocv_point soc="0.9000" voltage="4.1218"/>
+          <ocv_point soc="0.9250" voltage="4.1299"/>
+          <ocv_point soc="0.9500" voltage="4.1347"/>
+          <ocv_point soc="0.9750" voltage="4.1428"/>
+          <ocv_point soc="1.0000" voltage="4.1647"/>
         <cutoff_voltage>10.0</cutoff_voltage>
         <enable_recharge>true</enable_recharge>
         <recharge_by_topic>true</recharge_by_topic>

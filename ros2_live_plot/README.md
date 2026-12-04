@@ -85,11 +85,11 @@ node write its CSV and figure, and checks the numbers in that CSV against the pa
 
 | Check | Expected | Measured (four pulses) |
 |---|---|---|
-| Voltage step 0.5 s into a pulse, as a resistance | 101.6 mΩ (R0), plus a little of the RC branch | 103.5–103.8 mΩ |
+| Voltage step 0.5 s into a pulse, as a resistance | 101.6 mΩ (R0), plus a little of the RC branch | 103.5–103.9 mΩ |
 | Voltage recovered between 0.5 s and 59.5 s of rest | 60.5–125.1 mV (I·R1 decay) | 61.8–128.0 mV |
-| Relaxation time constant | 6.15 s | 6.08–6.16 s |
+| Relaxation time constant | 6.15 s | 6.08–6.14 s |
 | Delivered power | 40 W and 80 W | 40.00 W and 80.00 W |
-| Drop in state of charge | 4.836 % from the current drawn | 4.837 % |
+| Drop in state of charge | 4.832 % from the current drawn | 4.834 % |
 | Current during the rests | 0 | below 0.1 mA |
 
 The plot node was also run with its window (on a virtual display) against the `ground_rover`

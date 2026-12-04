@@ -70,19 +70,18 @@ Runs headless and fast, from 85 % with the return threshold at 83 %, and checks 
 cycle; with `--nav2` it also checks that the rover never comes within 0.2 m of an obstacle.
 Last runs (ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic 8.15):
 
-| | Go-to-point (2.0 min) | Nav2 (6.8 min) |
+| | Go-to-point | Nav2 |
 |---|---|---|
 | States | PATROL → RETURN → CHARGING → PATROL | same |
-| Return at state of charge | 82.998 % | 82.996 % |
-| Distance to the dock while charging | ≤ 0.098 m | ≤ 0.094 m |
+| Return at state of charge | 82.998 % | 82.997 % |
+| Distance to the dock while charging | ≤ 0.095 m | ≤ 0.076 m |
 | Charge | CHARGING, then FULL at 1.000 | same |
-| Maximum voltage (limit 16.8 V) | 16.740 V | 16.741 V |
+| Maximum voltage (limit 16.8 V) | 16.800 V | 16.800 V |
 | Charge current (1.365 A from the charger minus the idle load) | 1.246 A | 1.246 A |
 | Closest approach to an obstacle | — | 0.53 m |
 | Discharging again after resuming | yes | yes |
 
-The charger is CC-CV to 16.8 V, but with this cell the constant-voltage phase is not reached:
-the fitted open-circuit voltage is 4.145 V per cell at full charge, so at 1.25 A the pack ends
-the charge at a full state of charge, in constant current, below 16.8 V. The
-[`gazebo_only`](../gazebo_only/) charging example shows the same charge next to one with a
-lower limit that does reach constant voltage.
+The charger is CC-CV to 16.8 V. With this cell the pack reaches 16.8 V only at about 99 % of
+charge, so the constant-voltage phase is short and the charge ends at a full state of charge.
+The [`gazebo_only`](../gazebo_only/) charging example shows the same charge next to one with a
+lower limit, where the constant-voltage phase is long.

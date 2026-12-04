@@ -59,11 +59,11 @@ OCV = [                  # (state of charge, open-circuit voltage [V])
     (0.8250, 4.0404),
     (0.8500, 4.0673),
     (0.8750, 4.1018),
-    (0.9000, 4.0454),
-    (0.9250, 4.0678),
-    (0.9500, 4.0869),
-    (0.9750, 4.1092),
-    (1.0000, 4.1454),
+    (0.9000, 4.1218),
+    (0.9250, 4.1299),
+    (0.9500, 4.1347),
+    (0.9750, 4.1428),
+    (1.0000, 4.1647),
 ]
 # Charger and cutoff, per cell. CC-CV at 0.5C to 4.20 V, end of charge at
 # 55 mA (datasheet); cutoff 3.0 V, a common low-voltage setting of speed
@@ -233,9 +233,9 @@ def charging():
     comment = """  Charging: two 4S1P packs at 20 % on CC-CV chargers of 1.365 A (0.5C),
   end of charge at 55 mA, one limited to 16.8 V (4.20 V per cell, the
   datasheet value) and one to 16.4 V (4.10 V per cell). The open-circuit
-  voltage of the fitted cell reaches only 4.145 V at full charge, so at
-  0.5C the first never reaches its limit and charges to full in constant
-  current; the second switches to constant voltage and stops short of full.
+  voltage of the fitted cell reaches only 4.165 V at full charge, so at
+  0.5C the first reaches its limit only at about 99 % of charge; the second
+  switches to constant voltage at about 84 % and stops short of full.
   The chargers are connected with the services
   /model/<model>/battery/bat/recharge/start."""
     return world("charging", comment, 0.01, body)
