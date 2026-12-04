@@ -3,8 +3,7 @@
 
 Launches the example headless and as fast as possible, starting at 85 %
 state of charge with the return threshold at 83 % so that a whole cycle
-(including the constant-current and constant-voltage phases of the charge)
-fits in a few minutes, and checks that:
+(including the charge back to full) fits in a few minutes, and checks that:
   1. the mission goes PATROL -> RETURN -> CHARGING -> PATROL;
   2. it leaves the patrol when the state of charge falls below the threshold;
   3. the rover is on the dock while charging;

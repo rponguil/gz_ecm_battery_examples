@@ -8,10 +8,9 @@ assumed.
 | Example | What it shows | Status |
 |---|---|---|
 | [`px4_x500/`](px4_x500/) | PX4 SITL x500 flying on the battery model; load from the rotor speeds, PX4 failsafes driven by the model | tested with PX4 v1.17.0, Gazebo Harmonic |
-| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges (CC-CV) and resumes; with a simple controller or with Nav2 around obstacles | tested with ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic |
+| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges and resumes; with a simple controller or with Nav2 around obstacles | tested with ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic |
+| [`gazebo_only/`](gazebo_only/) | No ROS: the same cell in 1S1P, 4S1P and 4S2P packs; CC-CV charging to two voltage limits; a rover stopped by a low-voltage cutoff and released by the charger | tested with Gazebo Harmonic |
 | [`ros2_live_plot/`](ros2_live_plot/) | Battery bench with a pulsed load and a live ROS 2 plot of voltage, current, power and state of charge; the plot node works with any `BatteryState` topic | tested with ROS 2 Jazzy, Gazebo Harmonic |
-
-Planned: Gazebo-only examples of packs, charging and cutoff.
 
 ## Requirements
 

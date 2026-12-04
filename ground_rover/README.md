@@ -80,3 +80,9 @@ Last runs (ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic 8.15):
 | Charge current (1.365 A from the charger minus the idle load) | 1.246 A | 1.246 A |
 | Closest approach to an obstacle | — | 0.53 m |
 | Discharging again after resuming | yes | yes |
+
+The charger is CC-CV to 16.8 V, but with this cell the constant-voltage phase is not reached:
+the fitted open-circuit voltage is 4.145 V per cell at full charge, so at 1.25 A the pack ends
+the charge at a full state of charge, in constant current, below 16.8 V. The
+[`gazebo_only`](../gazebo_only/) charging example shows the same charge next to one with a
+lower limit that does reach constant voltage.
