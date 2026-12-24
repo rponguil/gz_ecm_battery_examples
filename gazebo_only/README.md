@@ -18,7 +18,12 @@ gz_ecm_battery_plugin v1.4.0. The worlds are generated from one definition of th
 
 - Gazebo Harmonic, with its Python bindings (`python3-gz-transport13`, `python3-gz-msgs10`)
 - `python3-matplotlib`
-- `gz_ecm_battery_plugin` v1.4.0 or later on `GZ_SIM_SYSTEM_PLUGIN_PATH`
+- `gz_ecm_battery_plugin` v1.4.0 or later on `GZ_SIM_SYSTEM_PLUGIN_PATH`, built from source
+
+No ROS is needed. With ROS 2 Jazzy installed, the same runs work with its Gazebo, whose
+packages include the Python bindings, and with the binary package of the plugin:
+`sudo apt install ros-jazzy-gz-ecm-battery-plugin`, then `source /opt/ros/jazzy/setup.bash`
+instead of the `export` below.
 
 ## Run
 

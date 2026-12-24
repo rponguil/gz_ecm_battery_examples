@@ -16,14 +16,16 @@ your own.
 ## Requirements
 
 - ROS 2 Jazzy with `ros_gz_bridge`, and `python3-matplotlib` (with `python3-tk` for the window)
-- Gazebo Harmonic
-- `gz_ecm_battery_plugin` v1.4.0 or later on `GZ_SIM_SYSTEM_PLUGIN_PATH`
+- Gazebo Harmonic (installed with ROS 2 Jazzy)
+- `gz_ecm_battery_plugin` v1.4.0 or later: `sudo apt install ros-jazzy-gz-ecm-battery-plugin`, or
+  built from source and on `GZ_SIM_SYSTEM_PLUGIN_PATH`
 
 ## Run
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
+# plugin built from source instead of the binary package:
+# export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
 ros2 launch ros2_live_plot/launch/battery_bench.launch.py
 ```
 

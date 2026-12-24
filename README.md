@@ -8,14 +8,23 @@ assumed.
 | Example | What it shows | Status |
 |---|---|---|
 | [`px4_x500/`](px4_x500/) | PX4 SITL x500 flying on the battery model; load from the rotor speeds, PX4 failsafes driven by the model | tested with PX4 v1.17.0, Gazebo Harmonic |
-| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges and resumes; with a simple controller or with Nav2 around obstacles | tested with ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic |
-| [`gazebo_only/`](gazebo_only/) | No ROS: the same cell in 1S1P, 4S1P and 4S2P packs; CC-CV charging to two voltage limits; a rover stopped by a low-voltage cutoff and released by the charger | tested with Gazebo Harmonic |
-| [`ros2_live_plot/`](ros2_live_plot/) | Battery bench with a pulsed load and a live ROS 2 plot of voltage, current, power and state of charge; the plot node works with any `BatteryState` topic | tested with ROS 2 Jazzy, Gazebo Harmonic |
+| [`ground_rover/`](ground_rover/) | ROS 2 rover that patrols, returns to its dock on low battery, recharges and resumes; with a simple controller or with Nav2 around obstacles | tested with ROS 2 Jazzy, Navigation2 1.3.13, Gazebo Harmonic; plugin from source and from the Jazzy binary package |
+| [`gazebo_only/`](gazebo_only/) | No ROS: the same cell in 1S1P, 4S1P and 4S2P packs; CC-CV charging to two voltage limits; a rover stopped by a low-voltage cutoff and released by the charger | tested with Gazebo Harmonic; plugin from source, and from the Jazzy binary package with the Gazebo of ROS 2 Jazzy |
+| [`ros2_live_plot/`](ros2_live_plot/) | Battery bench with a pulsed load and a live ROS 2 plot of voltage, current, power and state of charge; the plot node works with any `BatteryState` topic | tested with ROS 2 Jazzy, Gazebo Harmonic; plugin from source and from the Jazzy binary package |
 
 ## Requirements
 
-Gazebo Harmonic or later and `gz_ecm_battery_plugin` v1.4.0 or later, built and on
-`GZ_SIM_SYSTEM_PLUGIN_PATH`. Each example lists what else it needs.
+Gazebo Harmonic or later and `gz_ecm_battery_plugin` v1.4.0 or later. On ROS 2 Jazzy the
+plugin is a binary package, and sourcing ROS puts it on `GZ_SIM_SYSTEM_PLUGIN_PATH`:
+
+```bash
+sudo apt install ros-jazzy-gz-ecm-battery-plugin
+source /opt/ros/jazzy/setup.bash
+```
+
+Otherwise, build it from source (see its README) and add the build folder to
+`GZ_SIM_SYSTEM_PLUGIN_PATH`. Each example lists what else it needs and which installs it was
+tested with.
 
 ## Citation
 

@@ -40,14 +40,16 @@ Two ways to drive, with the same battery logic:
 ## Requirements
 
 ROS 2 Jazzy with `ros_gz_sim` and `ros_gz_bridge` (and Navigation2 for the Nav2 variant),
-Gazebo Harmonic, and
-`gz_ecm_battery_plugin` v1.4.0 or later on `GZ_SIM_SYSTEM_PLUGIN_PATH`.
+Gazebo Harmonic (installed with ROS 2 Jazzy), and `gz_ecm_battery_plugin` v1.4.0 or later:
+`sudo apt install ros-jazzy-gz-ecm-battery-plugin`, or built from source and on
+`GZ_SIM_SYSTEM_PLUGIN_PATH`.
 
 ## Run
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
+# plugin built from source instead of the binary package:
+# export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
 ros2 launch launch/rover_dock.launch.py                       # with the Gazebo GUI
 ros2 launch launch/rover_dock.launch.py nav2:=true            # Nav2, world with obstacles
 ros2 launch launch/rover_dock.launch.py initial_charge:=0.8   # start at 0.8 Ah
