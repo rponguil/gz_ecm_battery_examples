@@ -51,6 +51,9 @@ PY
 # sensor systems (PX4's worlds do not declare them).
 GZ_ENV="${PX4_BUILD}/rootfs/gz_env.sh"
 [ -f "${GZ_ENV}" ] || { echo "missing ${GZ_ENV}: rebuild PX4 SITL"; exit 1; }
+# gz_env.sh appends to these, which fails under 'set -u' when they are unset.
+export GZ_SIM_RESOURCE_PATH="${GZ_SIM_RESOURCE_PATH:-}"
+export GZ_SIM_SYSTEM_PLUGIN_PATH="${GZ_SIM_SYSTEM_PLUGIN_PATH:-}"
 # shellcheck disable=SC1090
 . "${GZ_ENV}"
 export GZ_SIM_RESOURCE_PATH="${WORK}/models:${GZ_SIM_RESOURCE_PATH}"

@@ -33,15 +33,19 @@ PX4 ──motor_speed──▶ Gazebo (x500) ──▶ px4_battery_bridge.py ─
 ## Requirements
 
 - PX4-Autopilot built for SITL (`make px4_sitl`); tested with v1.17.0.
-- Gazebo Harmonic and `gz_ecm_battery_plugin` v1.4.0 or later on `GZ_SIM_SYSTEM_PLUGIN_PATH`.
+- Gazebo Harmonic, for instance the one installed with ROS 2 Jazzy.
+- `gz_ecm_battery_plugin` v1.4.0 or later: `sudo apt install ros-jazzy-gz-ecm-battery-plugin`
+  on ROS 2 Jazzy, or built from source and on `GZ_SIM_SYSTEM_PLUGIN_PATH`.
 - Python 3 with the Gazebo bindings (`python3-gz-transport13`, part of Gazebo Harmonic) and
   `pymavlink` (`pip install pymavlink`).
 
 ## Run
 
 ```bash
+source /opt/ros/jazzy/setup.bash
+# plugin built from source instead of the binary package:
+# export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
 export PX4_DIR=~/PX4-Autopilot
-export GZ_SIM_SYSTEM_PLUGIN_PATH=/path/to/gz_ecm_battery_plugin/build
 ./scripts/run_sitl.sh          # headless; add --gui for the Gazebo GUI
 ```
 
@@ -61,7 +65,8 @@ PX4_DIR=~/PX4-Autopilot python3 test/test_px4_failsafe.py
 Starts at 17 % state of charge (PX4 refuses to arm below `BAT_LOW_THR`, 15 %), arms, takes
 off to 10 m and checks that PX4 reports the plugin's voltage, that the rotor load drains the
 pack, and that PX4 switches to Return once the state of charge crosses `BAT_CRIT_THR`. Last
-run (PX4 v1.17.0, Gazebo Harmonic 8.15): PX4 voltage 11.41 V against 11.54 V in the plugin,
+run (PX4 v1.17.0, Gazebo Sim 8.16 of ROS 2 Jazzy, plugin from the binary package): PX4 voltage
+11.41 V against 11.40 V in the plugin,
 median 337 W in flight, warnings "Low battery" then "Critical battery", Return at 5.7 %
 state of charge.
 
